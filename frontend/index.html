@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP LLM System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 ERP LLM System</h1>
+            <p class="subtitle">Natural Language Querying for Enterprise Data</p>
+        </header>
+
+        <div class="auth-section" id="authSection">
+            <div class="auth-card">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account? <a href="#" id="showRegister">Register</a>
+                </p>
+            </div>
+
+            <div class="auth-card" id="registerCard" style="display: none;">
+                <h2>Register</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regFullName">Full Name (Optional)</label>
+                        <input type="text" id="regFullName">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Login</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="main-section" id="mainSection" style="display: none;">
+            <div class="user-info">
+                <span id="userInfo">Welcome!</span>
+                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+
+            <div class="query-section">
+                <h2>Ask a Question</h2>
+                <div class="query-input">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="Example: What were the top 5 inventory issues last quarter?"
+                        rows="3"
+                    ></textarea>
+                    <div class="query-controls">
+                        <select id="formatSelect">
+                            <option value="natural">Natural Language</option>
+                            <option value="json">JSON</option>
+                            <option value="csv">CSV</option>
+                            <option value="markdown">Markdown</option>
+                        </select>
+                        <button class="btn btn-primary" id="submitQuery">Submit Query</button>
+                    </div>
+                </div>
+
+                <div class="example-queries">
+                    <p><strong>Example Queries:</strong></p>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-query="What were the top 5 inventory issues last quarter?">Top Inventory Issues</button>
+                        <button class="example-btn" data-query="How many orders were delayed last month?">Delayed Orders</button>
+                        <button class="example-btn" data-query="Show me the revenue breakdown by department for Q3">Revenue by Department</button>
+                        <button class="example-btn" data-query="What's the current inventory status?">Inventory Status</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="response-section" id="responseSection" style="display: none;">
+                <h3>Response</h3>
+                <div class="response-meta">
+                    <span id="executionTime"></span>
+                    <span id="dataSources"></span>
+                </div>
+                <div class="response-content" id="responseContent"></div>
+            </div>
+
+            <div class="query-history" id="queryHistory" style="display: none;">
+                <h3>Query History</h3>
+                <div id="historyList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
